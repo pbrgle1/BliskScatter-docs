@@ -57,7 +57,7 @@ Beside the tools, from top to bottom:
 - The layer's settings in tabs: **Settings**, **Objects**, **Masks**, **Edge & Size**, **Zones** (Scatter layers only), **Output** and **All**. **All** shows every section in one list, with a search field.
 - A line with the number of objects and the time of the last update. Click it to see all the layer's numbers.
 
-The gear menu has **Thumbnails** or **List**, **Tile Size**, **Readable Names**, **Keep Top in Place** (only the settings scroll), and **Collapse All** and **Expand All** for the tab **All**.
+The gear menu has **Thumbnails** or **List**, **Tile Size**, **Readable Names**, **Keep Top in Place** (only the settings scroll), **Collapse All** and **Expand All** for the tab **All**, and **Blisk Settings...** (see Settings of the plugin).
 
 ## Layers
 
@@ -461,7 +461,7 @@ A packaged game keeps the objects, not the layers' editing data. Leave Blisk Sca
 
 An AI agent of your own, one that can use MCP servers, can work with Blisk Scatter in your open project: it looks at the level, makes and changes layers, draws splines, makes flat ground and takes pictures of the level. This is off until you switch it on, for each project.
 
-1. **Blisk > AI Agents (Experimental)...** (with Blisk Library, the same page opens in **Library Settings**).
+1. **Blisk > Blisk Settings...**, then **AI agents (Experimental)** in the list on the left.
 2. Switch on **Let AI agents use Blisk in this project**.
 3. Follow the page. If Unreal's plugin is off, **Switch On and Restart** switches on **Unreal MCP** and **EditorToolset**, two plugins that come with Unreal Engine, in this project. Then start the server, write the set-up file for your agent (**Write Set-up File**), and copy a first prompt. An agent that is not in the list can add the server's address as an HTTP server.
 
@@ -473,7 +473,7 @@ The server has no password: while it runs, every program on your computer can us
 
 ## Settings of the plugin
 
-**Blisk > Scatter Settings...**, or **Edit > Editor Preferences > Plugins > Blisk Scatter**:
+**Blisk > Blisk Settings...** opens one window with the settings of all your Blisk products. The gear menu of the Scatter panel has it too. The settings of Blisk Scatter are on the page **Brush and splines** (the same are in **Edit > Editor Preferences > Plugins > Blisk Scatter**). Changes apply right away.
 
 - **Brush Opacity**: how see-through the brush sphere is.
 - **Spline Look**: **Blisk** (thick, with round points) or **Simple** (thin, like the engine's own splines). When hundreds of splines are in view, Blisk draws their points as small squares, so that the viewport stays fast.
