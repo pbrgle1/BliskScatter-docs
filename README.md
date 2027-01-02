@@ -46,7 +46,7 @@ On the left is a column of tools:
 | **Edit** | Picks single objects to move, turn, scale or delete. |
 | **Replace** | Swaps selected level objects for a mix of assets. |
 
-Click a tool again, or press **Esc**, to go back to selecting.
+Click a tool again, or press **Esc**, to go back to selecting. A blue button is the tool that is on. A blue outline around a button means that no tool is on, and shows the kind of the active layer.
 
 Beside the tools, from top to bottom:
 
@@ -128,7 +128,7 @@ The **Outlines** list has **Draw**, **Copy Spline** and **Follow Spline**:
 - **Copy Spline**: copies the splines selected in the level into outlines that you can edit. Plain spline actors are removed (Undo brings them back).
 - **Follow Spline**: the outline follows a spline in the level and changes with it.
 
-With the layer selected, drag a point to move it, **Alt**-drag a point to add one, and press **Delete** to remove the selected point. **Corner Smoothing** (under **More settings**) rounds the corners. Several outlines are all filled; where they overlap, the overlap is filled once.
+With the layer selected, drag a point to move it, **Alt**-drag a point to add one, and press **Delete** to remove the selected point. **Corner Smoothing** (tab **Settings**) rounds the corners. Several outlines are all filled; where they overlap, the overlap is filled once.
 
 ### Exclude areas
 
@@ -140,7 +140,7 @@ To keep objects away from something modelled (a path, a flower bed), use the **P
 
 The buttons **Paint** and **Erase** under the layer's lists change one Scatter layer by hand.
 
-- While the brush is on, a **green** grid on the ground shows where you painted, and a **red** grid where you erased.
+- While the brush is on, a **green** grid on the ground shows where you painted, and a **red** grid where you erased. Unreal's orange selection outline is hidden meanwhile, so that you see the grid also on a lawn.
 - **Shift** with **Paint** clears only what you painted; the scatter stays.
 - **Shift** with **Erase** brings the scatter back where you erased.
 - Erased spots stay empty when the layer updates.
@@ -163,26 +163,30 @@ The **Splines** list has **Draw**, **Copy Spline** and **Follow Spline**, as for
 - **By Count**: a fixed **Count**, spread evenly over the spline.
 - **Fit**: each object starts where the one before it ends, by its own length. For fences, kerbs and rails. **Gap** is the space between them; below 0 they overlap.
 
-**Stretch** (By Distance and Fit) makes the objects reach both ends: by distance, the distance changes a little; with Fit, the objects get a little longer or shorter.
+**Stretch** (By Distance and Fit, off to start with) makes the objects reach both ends: by distance, the distance changes a little; with Fit, the objects get a little longer or shorter.
 
 ### Facing and slope
 
 **Facing** says which way the objects turn: **None**, **Along the Spline**, **Next Object**, **Previous Object** or **Chosen Objects** (each turns toward the nearest of the objects you choose, for example benches toward a fountain). A new Path layer has random rotation off, so Facing works; **Yaw** turns the objects from there. **Length Axis** says which side of an object lies along the spline; **Auto** takes the longer side.
 
-**Follow Slope** tilts the objects with the line, by **Slope Align**. **Snap to Surface** drops the objects onto the ground below the spline; off, they sit on the spline itself.
+**Follow Slope** tilts the objects with the line, by **Slope Align**. Without it, **Surface Align** tilts them with the ground, while **Snap to Surface** is on.
+
+**Snap to Surface** (off to start with) drops the objects onto the ground below the spline. Off, they sit on the spline itself.
 
 ### Sides, rows and levels
+
+Under **More settings**:
 
 - **Horizontal Offset** moves the objects sideways: plus is right of the drawing direction. Open it for **Both Sides**, **Turn Other Side**, **Number of Offsets** (more rows), **Row Spacing**, **Height** (steps), **Keep Center** and **Vary Rows**.
 - **Vertical Offset** moves the objects up or down. Open it for **Both Sides**, **Number of Offsets** (more levels), **Level Spacing**, **Keep Center** and **Vary Levels**.
 
 ### Start and end pieces
 
-Right-click a tile > **Position** > **Start** or **End**, for example a post at the start of a fence and a gate at its end. **Start Count** and **End Count** say how many positions at each end use them; **Turn Start Pieces** and **Turn End Pieces** turn them by 180 degrees. A closed spline has no ends, so these assets are not placed on it.
+Right-click a tile > **Position** > **Start** or **End**, for example a post at the start of a fence and a gate at its end. Under **More settings**, **Start Count** and **End Count** say how many positions at each end use them; **Turn Start Pieces** and **Turn End Pieces** turn them by 180 degrees. A closed spline has no ends, so these assets are not placed on it.
 
 ### Order and randomness
 
-The assets take turns in list order. With **Random Order** on, each object picks an asset at random, by weight. **Random Spacing** (not with Fit), **Random Horizontal Offset** and **Probability** loosen the line. All three, **Random Order**, **Snap to Surface** and **Length Axis** are under **More settings**.
+The assets take turns in list order. With **Random Order** on, each object picks an asset at random, by weight. **Random Spacing** (not with Fit), **Random Horizontal Offset**, **Probability** and **Yaw Variation** loosen the line. These four and **Length Axis** are under **More settings**.
 
 ## Paint
 
@@ -222,17 +226,21 @@ A setting that does not apply to a layer's kind is hidden. Point at a setting to
 
 ### Settings
 
+A Path layer shows its own settings first, such as **Mode**, **Distance** and **Facing**. Its **More settings** are in groups: **Offsets**, **Spacing**, **Sides and height**, **Facing and slope** and **Number of objects**. See [Path](#path).
+
 - **Spacing** (not on Path layers): the closest distance between two objects. Smaller is denser. With the **Rows** pattern it is the distance within a row.
-- **Scale**: the smallest and the largest random size. 1 is the original size.
+- **Scale**: the smallest and the largest random size. 1 is the original size. A new layer starts with 1 and 1, so all objects have their own size; for example 0.8 and 1.2 make them vary.
 - **Rotation**, **Random**: each object is turned another way. Off: **Yaw**, give or take **Yaw Variation**.
+- **Surface Align**: 0 stands the objects upright, 1 tilts them with the ground.
 - **Probability** (Scatter): the chance that each spot gets an object.
+- **Corner Smoothing** (with an outline, and on Path layers): rounds the corners of the outline or the spline.
 - **Seed**: another number gives another arrangement. **Shuffle** picks one for you.
 
 **More settings** holds the rest. Its row names what you changed there.
 
 - Outlines: **Pattern** (**Natural** or **Rows**), **Row Spacing**, **Row Direction** (**Along Longest Edge** or **Angle**), **Row Angle**, **Staggered**, **Random Spacing** (0 is a regular grid), **Outline Falloff** and **Outline Shrink** (objects thin out and get smaller toward the outline).
 - **Scaling**: **Uniform**, **Free**, **Lock XY**, **Lock XZ** or **Lock YZ**.
-- **Yaw Step** (turn in steps, for example 90), **Surface Align** (0 upright, 1 tilted with the ground), **Max Tilt**, **Tilt X**, **Tilt Y**.
+- **Yaw Step** (turn in steps, for example 90), **Max Tilt**, **Tilt X**, **Tilt Y**.
 - **Pivot Mode** (which part of the object touches the ground), **Sink** and **Randomize Sink**, **Vertical Offset**.
 - **Max Count**: a safety limit on the objects of the automatic fill (200 000 to start with).
 - **White Noise** (surfaces): places points purely at random.
@@ -280,7 +288,7 @@ A **Proximity** rule has a **Mode**:
 - **Shrink Near Masks**: objects get smaller next to the spots that a rule removed.
 - **Scale Near Objects**: smaller or bigger close to chosen actors.
 - **Fit Inside Edges**: squeezes objects sideways so they do not cross an edge, and removes those that would get too thin (**Remove Below**). It changes no material, so it works for meshes and Blueprints. **Footprint Shape** is **Round** or **Box**.
-- **Scale from Image**: brighter pixels give taller objects, as real heights or between Min and Max Scale.
+- **Scale from Image**: brighter pixels give taller objects, as real heights or between Min and Max Scale. **Invert** gives the tallest objects where the image is dark. With Between Min and Max Scale, make **Min Scale** smaller than **Max Scale**: a new layer starts with 1 and 1, and then the image changes nothing.
 
 ### Zones
 
@@ -321,16 +329,24 @@ Below them, **Stats** shows the number of objects, the time of the last update a
 
 ## Images and patterns
 
-The **Image** mask, **Zones** and **Scale from Image** read a texture that lies on the ground. The **Patterns** button beside a texture offers built-in ones: noises, patches, clumps, speckle, streaks, cells and ripples for grey images; two zones, patches, a mosaic and bands for zone maps.
+The **Image** mask, **Zones** and **Scale from Image** read a texture that lies on the ground. The **Patterns** button beside a texture offers 50 built-in ones, and all of them repeat without a visible seam:
+
+- **Shapes**: mostly black and white, for masks, for example patches, spots, stripes and leaves.
+- **Soft greys**: many greys, for sizes and density, for example hills, clouds and domes.
+- **Zone maps**: 2 to 8 colours, for example drifts, beds with an edge, stone rows and bands.
+
+**Invert** swaps dark and bright (Image mask, a zone's pattern and Scale from Image).
 
 **Placement** says where the image lies:
 
 - **Fit to Layer**: stretched over the layer.
 - **World Position**: at **Origin** with a **Size**, for example a map that matches your terrain. **Tile** repeats it.
 - **Fit to Actor**: over a landscape or terrain mesh. **Alignment** is **Pixels on Vertices** or **Corners on Corners**.
-- **Repeat**: every **Repeat Every** metres or centimetres over the ground, turned by **Turn**.
+- **Repeat**: every **Repeat Every** metres or centimetres over the ground, turned by **Turn**. **Stretch** makes each copy longer or shorter along its own X and Y.
 
-Seen from above, the image's left edge is at the smallest X and its top edge at the smallest Y. **Rotate 90**, **Flip X**, **Flip Y** and **Nudge** (under the advanced arrow) correct the position. For real heights, use a 16-bit PNG or an EXR.
+**Cell Blending** (with **Repeat**) hides the repeat: the image lies in random cells, each turned and moved its own way. **Cell Size** sets how big they are and **Cell Edge Blend** how far they blend into each other. Set **Cell Random Turn** to 0 for patterns with a direction, such as streaks. In zone maps the cells meet at a sharp border, which the zones' **Blend** softens.
+
+Seen from above, the image's left edge is at the smallest X and its top edge at the smallest Y. **Rotate 90**, **Flip X**, **Flip Y** and **Shift** (under the advanced arrow) correct the position. For real heights, use a 16-bit PNG or an EXR.
 
 ## Edge Trim
 
